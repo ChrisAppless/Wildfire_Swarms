@@ -15,9 +15,6 @@ procedurally generated landscapes.
 - `src/wildfire_swarm/critic.py` — agent-conditioned centralized value network
 - `scripts/` — every entry point (simulation, training, rollout, evaluation)
 - `configs/` — the default task, frozen validation/benchmark sets, and sim config
-- `runs/` — training output (gitignored)
-- `docs/` — assignment description and lecture notes
-- `VALIDATION.md` — frozen development-set protocol and recorded baselines
 
 ## Usage
 
