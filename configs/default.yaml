@@ -1,0 +1,69 @@
+landscape:
+  seed: 7                       # deterministic worker-pool base seed
+  rows: 160
+  cols: 160
+  cell_size: 30.0               # metres per cell
+  relief: 450.0                 # peak-to-trough elevation in metres
+  water_frac: 0.05              # fraction of map covered by water
+
+weather:
+  temperature: 30.0             # degrees C
+  moisture_dead_1hr: 0.04       # kg/kg
+  moisture_dead_10hr: 0.05
+  moisture_dead_100hr: 0.07
+  moisture_live_herb: 0.40
+  moisture_live_woody: 0.70
+  foliar_moisture: 0.90
+
+drones:
+  count: 4
+  max_accel: 3.0                # m/s^2
+  max_speed: 15.0               # m/s
+  tank_capacity: 600.0          # litres
+  max_flow: 20.0                # litres/s at full drop intensity
+  refill_rate: 40.0             # litres/s while idle over water
+  drop_radius_m: 45.0
+  soak_coeff: 20.0              # moisture added per litre/m^2
+
+env:
+  action_mode: desired_velocity_auto_refill  # velocity, velocity, drop
+  critic_state_mode: agent_conditioned_v2    # global state + local drone vector
+  actor_observation_mode: terrain_fuel_v1    # terrain-aware fine/coarse maps
+  dt: 15.0                      # simulated seconds per decision
+  episode_hours: 3.0
+  head_start_min: [10.0, 120.0] # unopposed fire age sampled per episode
+  wind_speed_range: [10.0, 25.0] # km/h sampled per episode
+  band_duration: 60.0           # minutes per weather band
+  scenario_pool: 128            # recurring scenarios per worker; 0 = unlimited
+  teammate_slots: 2             # nearest teammates observed
+  fire_vector: true             # direction and distance to nearest frontier
+  window: 15                    # cells per side of fine and coarse views
+  coarse_factor: 9              # fine cells represented by one coarse cell
+  state_factor: 4               # 160x160 world becomes 40x40 critic map
+
+reward:
+  new_burn_penalty: 100.0       # primary objective: area saved versus twin
+  water_on_front: 0.4           # effective wetting credit; 0 disables it
+  threat_radius_m: 90.0         # fuel considered threatened near the frontier
+  approach_shaping: 0.002       # directional progress toward fire or refill
+
+algorithm:
+  share_param_critic: false     # request per-agent values from the shared critic
+  gamma: 0.997                  # ~333-step planning horizon
+  lmbda: 0.98                   # ~43-step GAE credit horizon with gamma
+  lr: 3.0e-4                    # BenchMARL construction value
+  actor_lr: 1.5e-4
+  critic_lr: 3.0e-4
+  lr_schedule: cosine
+  lr_final_fraction: 0.1        # final LR as a fraction of initial LR
+  target_kl: 0.015              # halt actor updates above this rollout KL
+  clip_epsilon: 0.15
+  entropy_coef: 0.01
+  critic_coef: 1.0
+  loss_critic_type: l2          # l1, l2, or smooth_l1
+  scale_mapping: biased_softplus_1.0_0.05 # action-std mapping with 0.05 floor
+  normalize_advantage: true
+  minibatch_advantage: true     # compute GAE without moving the full rollout
+  epochs: 4                     # PPO passes over each rollout
+  frames_per_batch: 4320        # six 720-step episode-equivalents
+  minibatch: 540                # eight minibatches per rollout

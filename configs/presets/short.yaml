@@ -1,0 +1,15 @@
+# Difficulty preset: short episodes on an otherwise standard task.
+#
+# NOT part of the default training path. The three-stage curriculum this file
+# came from was measurably harmful: every hand-off changed gamma and the reward
+# coefficients as well as the difficulty, and since --init-from copies the
+# critic and target critic, each stage inherited a critic fitted to a different
+# return definition. Stage 2's eval reward started at 4.94 and fell to 1.62 --
+# a working policy being destroyed by bad advantages, not one failing to learn.
+#
+# Presets may vary the *environment* only. gamma and every reward coefficient
+# define what "good" means and stay frozen in default.yaml.
+extends: ../default.yaml
+
+env:
+  episode_hours: 1.0

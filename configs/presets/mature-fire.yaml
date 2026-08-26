@@ -1,0 +1,8 @@
+# Difficulty preset: a fire already well established, and the full wind range.
+# See presets/short.yaml for why these are presets and not a curriculum, and
+# why they carry no reward or gamma overrides.
+extends: ../default.yaml
+
+env:
+  head_start_min: [30.0, 150.0]
+  wind_speed_range: [5.0, 35.0]

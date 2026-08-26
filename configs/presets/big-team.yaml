@@ -1,0 +1,18 @@
+# Difficulty preset: a mature fire fought by a larger team over longer episodes.
+# See presets/short.yaml for why these are presets and not a curriculum.
+#
+# fire_vector stays on here. Under strictly local sensing, turning it off leaves
+# a drone with a 4 km coarse view on a map whose diagonal is 6.8 km and no other
+# long-range cue -- close to unsolvable, and the likely reason the old stage 3
+# learned nothing. Run it as a deliberate ablation, not as a difficulty step.
+extends: mature-fire.yaml
+
+drones:
+  count: 8
+
+env:
+  episode_hours: 4.0
+
+algorithm:
+  frames_per_batch: 2160
+  minibatch: 540

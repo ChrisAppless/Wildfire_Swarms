@@ -1,0 +1,19 @@
+# Knobs used only by scripts/simulate.py, the scripted no-drones viewer.
+#
+# Split out of default.yaml so a training run's saved config.pkl describes the
+# RL task and nothing else. The one exception is band_duration, which the env
+# does read; it lives under env: in default.yaml.
+extends: default.yaml
+
+simulation:
+  sim_time_hours: 12
+  min_per_step: 5         # simulated minutes per advance() call
+  tick_per_sec: 60        # wall-clock steps per second
+  snap_step: 30           # minutes between burn snapshots
+  ignition: [105, 55]     # [row, col]; use null for a random burnable cell
+
+water_drop:               # one scripted drop, no drones
+  hours: 4                # sim time of the drop
+  row: 75
+  col: 85
+  radius_m: 300.0

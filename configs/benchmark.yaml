@@ -1,0 +1,663 @@
+# Frozen evaluation scenarios. Generated once by the scenario-set generator and
+# committed; do NOT regenerate, or results stop being comparable across changes.
+#
+# Every draw is written out explicitly -- landscape seed, wind, ignition cell,
+# head start -- so a scenario survives any later change to how reset() consumes
+# randomness. Seeds alone would drift the moment a new rng call is added.
+#
+# These explicit fires are checked against the worker pools for the planned
+# training seeds, so evaluation remains held out as collection is diversified.
+#
+# head_start is stratified across the full training range rather than held
+# fixed: the policy trains on fires of every age, so evaluating it on one age
+# would leave that generalisation untested.
+#
+# The *task* (dt, reward, physics) still comes from default.yaml and does
+# evolve, so re-record none/scripted whenever the physics change and treat that
+# as the new zero point.
+#
+#   uv run python scripts/evaluate.py none scripted --config configs/benchmark.yaml \
+#       --episodes 128 --terms
+extends: default.yaml
+
+scenarios:
+  - landscape_seed: 84929520
+    wind_speed: 10.79
+    wind_direction: 226.2
+    ignition: [6, 107]
+    head_start_min: 118.1
+  - landscape_seed: 1724558388
+    wind_speed: 22.78
+    wind_direction: 115.3
+    ignition: [53, 31]
+    head_start_min: 76.9
+  - landscape_seed: 1444517177
+    wind_speed: 22.35
+    wind_direction: 86.9
+    ignition: [135, 108]
+    head_start_min: 38.3
+  - landscape_seed: 663435296
+    wind_speed: 15.44
+    wind_direction: 9.5
+    ignition: [62, 150]
+    head_start_min: 91.7
+  - landscape_seed: 1451412680
+    wind_speed: 15.00
+    wind_direction: 166.5
+    ignition: [6, 93]
+    head_start_min: 53.5
+  - landscape_seed: 255706410
+    wind_speed: 24.50
+    wind_direction: 230.0
+    ignition: [139, 65]
+    head_start_min: 17.8
+  - landscape_seed: 1287561792
+    wind_speed: 16.68
+    wind_direction: 3.4
+    ignition: [85, 122]
+    head_start_min: 108.5
+  - landscape_seed: 1313596431
+    wind_speed: 20.06
+    wind_direction: 2.6
+    ignition: [144, 105]
+    head_start_min: 75.2
+  - landscape_seed: 1971234079
+    wind_speed: 10.54
+    wind_direction: 71.0
+    ignition: [141, 61]
+    head_start_min: 70.9
+  - landscape_seed: 982946049
+    wind_speed: 18.60
+    wind_direction: 302.9
+    ignition: [36, 113]
+    head_start_min: 107.1
+  - landscape_seed: 1911491204
+    wind_speed: 20.30
+    wind_direction: 83.2
+    ignition: [135, 110]
+    head_start_min: 59.8
+  - landscape_seed: 1700280087
+    wind_speed: 22.66
+    wind_direction: 99.0
+    ignition: [114, 159]
+    head_start_min: 103.3
+  - landscape_seed: 875206617
+    wind_speed: 11.28
+    wind_direction: 336.1
+    ignition: [66, 105]
+    head_start_min: 82.4
+  - landscape_seed: 1403538368
+    wind_speed: 20.19
+    wind_direction: 244.3
+    ignition: [0, 24]
+    head_start_min: 49.4
+  - landscape_seed: 1688393271
+    wind_speed: 24.97
+    wind_direction: 53.2
+    ignition: [20, 9]
+    head_start_min: 110.4
+  - landscape_seed: 2064903587
+    wind_speed: 16.97
+    wind_direction: 6.3
+    ignition: [47, 57]
+    head_start_min: 97.4
+  - landscape_seed: 909343025
+    wind_speed: 20.95
+    wind_direction: 311.4
+    ignition: [43, 69]
+    head_start_min: 35.5
+  - landscape_seed: 1203072536
+    wind_speed: 19.73
+    wind_direction: 126.5
+    ignition: [100, 27]
+    head_start_min: 43.3
+  - landscape_seed: 2030671675
+    wind_speed: 11.01
+    wind_direction: 251.0
+    ignition: [139, 2]
+    head_start_min: 72.9
+  - landscape_seed: 1432432337
+    wind_speed: 22.11
+    wind_direction: 312.0
+    ignition: [106, 153]
+    head_start_min: 116.1
+  - landscape_seed: 985296657
+    wind_speed: 15.26
+    wind_direction: 278.9
+    ignition: [88, 46]
+    head_start_min: 111.7
+  - landscape_seed: 1237211736
+    wind_speed: 14.64
+    wind_direction: 267.2
+    ignition: [90, 77]
+    head_start_min: 87.8
+  - landscape_seed: 367841735
+    wind_speed: 23.88
+    wind_direction: 71.0
+    ignition: [100, 3]
+    head_start_min: 42.5
+  - landscape_seed: 392001887
+    wind_speed: 24.11
+    wind_direction: 97.0
+    ignition: [0, 46]
+    head_start_min: 25.2
+  - landscape_seed: 72640334
+    wind_speed: 13.61
+    wind_direction: 168.1
+    ignition: [68, 15]
+    head_start_min: 72.5
+  - landscape_seed: 182486007
+    wind_speed: 19.88
+    wind_direction: 56.3
+    ignition: [58, 145]
+    head_start_min: 44.7
+  - landscape_seed: 1637664054
+    wind_speed: 14.83
+    wind_direction: 196.3
+    ignition: [129, 89]
+    head_start_min: 102.4
+  - landscape_seed: 1897812575
+    wind_speed: 12.85
+    wind_direction: 107.6
+    ignition: [101, 140]
+    head_start_min: 93.4
+  - landscape_seed: 32518045
+    wind_speed: 10.38
+    wind_direction: 28.6
+    ignition: [155, 44]
+    head_start_min: 38.7
+  - landscape_seed: 1063581088
+    wind_speed: 23.47
+    wind_direction: 357.1
+    ignition: [93, 70]
+    head_start_min: 110.7
+  - landscape_seed: 1827518027
+    wind_speed: 24.33
+    wind_direction: 242.0
+    ignition: [78, 41]
+    head_start_min: 63.4
+  - landscape_seed: 1280804550
+    wind_speed: 11.61
+    wind_direction: 69.6
+    ignition: [159, 144]
+    head_start_min: 46.6
+  - landscape_seed: 2090941270
+    wind_speed: 22.53
+    wind_direction: 153.4
+    ignition: [79, 13]
+    head_start_min: 52.5
+  - landscape_seed: 1460240713
+    wind_speed: 17.73
+    wind_direction: 341.1
+    ignition: [108, 12]
+    head_start_min: 74.4
+  - landscape_seed: 1257586531
+    wind_speed: 16.20
+    wind_direction: 260.4
+    ignition: [33, 142]
+    head_start_min: 16.0
+  - landscape_seed: 2071022173
+    wind_speed: 10.23
+    wind_direction: 304.4
+    ignition: [128, 81]
+    head_start_min: 63.0
+  - landscape_seed: 1527172890
+    wind_speed: 20.76
+    wind_direction: 122.8
+    ignition: [150, 143]
+    head_start_min: 83.1
+  - landscape_seed: 1034439700
+    wind_speed: 14.69
+    wind_direction: 286.2
+    ignition: [133, 88]
+    head_start_min: 60.5
+  - landscape_seed: 1335841856
+    wind_speed: 11.92
+    wind_direction: 173.5
+    ignition: [39, 32]
+    head_start_min: 77.9
+  - landscape_seed: 68025806
+    wind_speed: 18.07
+    wind_direction: 322.5
+    ignition: [17, 113]
+    head_start_min: 58.1
+  - landscape_seed: 1946773029
+    wind_speed: 22.65
+    wind_direction: 263.6
+    ignition: [73, 36]
+    head_start_min: 26.1
+  - landscape_seed: 2030141557
+    wind_speed: 21.22
+    wind_direction: 351.6
+    ignition: [136, 143]
+    head_start_min: 34.1
+  - landscape_seed: 58099280
+    wind_speed: 17.56
+    wind_direction: 158.4
+    ignition: [7, 50]
+    head_start_min: 69.9
+  - landscape_seed: 287482546
+    wind_speed: 12.06
+    wind_direction: 295.0
+    ignition: [20, 83]
+    head_start_min: 23.8
+  - landscape_seed: 1235456552
+    wind_speed: 13.76
+    wind_direction: 112.8
+    ignition: [41, 122]
+    head_start_min: 101.3
+  - landscape_seed: 1972801308
+    wind_speed: 19.63
+    wind_direction: 312.6
+    ignition: [4, 84]
+    head_start_min: 10.9
+  - landscape_seed: 2023762703
+    wind_speed: 17.79
+    wind_direction: 210.5
+    ignition: [56, 7]
+    head_start_min: 114.7
+  - landscape_seed: 1406757468
+    wind_speed: 23.50
+    wind_direction: 264.7
+    ignition: [95, 110]
+    head_start_min: 80.4
+  - landscape_seed: 869555332
+    wind_speed: 18.27
+    wind_direction: 260.7
+    ignition: [130, 77]
+    head_start_min: 51.1
+  - landscape_seed: 1030578230
+    wind_speed: 16.91
+    wind_direction: 212.8
+    ignition: [98, 85]
+    head_start_min: 47.7
+  - landscape_seed: 539457684
+    wind_speed: 17.27
+    wind_direction: 86.1
+    ignition: [38, 82]
+    head_start_min: 116.7
+  - landscape_seed: 1661515437
+    wind_speed: 10.02
+    wind_direction: 254.5
+    ignition: [64, 71]
+    head_start_min: 48.5
+  - landscape_seed: 1816982668
+    wind_speed: 14.24
+    wind_direction: 337.0
+    ignition: [128, 52]
+    head_start_min: 80.7
+  - landscape_seed: 671645273
+    wind_speed: 19.43
+    wind_direction: 351.4
+    ignition: [31, 16]
+    head_start_min: 94.3
+  - landscape_seed: 447520387
+    wind_speed: 18.35
+    wind_direction: 97.5
+    ignition: [3, 3]
+    head_start_min: 61.3
+  - landscape_seed: 1940417840
+    wind_speed: 18.09
+    wind_direction: 302.7
+    ignition: [8, 151]
+    head_start_min: 12.3
+  - landscape_seed: 180533227
+    wind_speed: 20.35
+    wind_direction: 82.8
+    ignition: [21, 74]
+    head_start_min: 39.3
+  - landscape_seed: 197307114
+    wind_speed: 15.90
+    wind_direction: 21.0
+    ignition: [150, 78]
+    head_start_min: 100.3
+  - landscape_seed: 871513590
+    wind_speed: 18.88
+    wind_direction: 185.6
+    ignition: [148, 60]
+    head_start_min: 86.6
+  - landscape_seed: 466069914
+    wind_speed: 12.16
+    wind_direction: 33.3
+    ignition: [78, 73]
+    head_start_min: 14.2
+  - landscape_seed: 1698401186
+    wind_speed: 24.63
+    wind_direction: 260.3
+    ignition: [128, 93]
+    head_start_min: 23.7
+  - landscape_seed: 2033241147
+    wind_speed: 11.47
+    wind_direction: 212.9
+    ignition: [59, 76]
+    head_start_min: 79.5
+  - landscape_seed: 80534055
+    wind_speed: 24.19
+    wind_direction: 173.7
+    ignition: [102, 59]
+    head_start_min: 85.3
+  - landscape_seed: 176436447
+    wind_speed: 12.66
+    wind_direction: 252.7
+    ignition: [70, 90]
+    head_start_min: 34.8
+  - landscape_seed: 1998966312
+    wind_speed: 22.21
+    wind_direction: 212.2
+    ignition: [34, 94]
+    head_start_min: 19.3
+  - landscape_seed: 878033279
+    wind_speed: 21.60
+    wind_direction: 350.3
+    ignition: [148, 17]
+    head_start_min: 58.2
+  - landscape_seed: 859819949
+    wind_speed: 22.03
+    wind_direction: 74.0
+    ignition: [120, 131]
+    head_start_min: 49.9
+  - landscape_seed: 1317072327
+    wind_speed: 17.87
+    wind_direction: 203.6
+    ignition: [143, 63]
+    head_start_min: 12.8
+  - landscape_seed: 658781965
+    wind_speed: 13.21
+    wind_direction: 326.3
+    ignition: [9, 83]
+    head_start_min: 82.1
+  - landscape_seed: 2138014447
+    wind_speed: 17.21
+    wind_direction: 105.3
+    ignition: [105, 109]
+    head_start_min: 90.1
+  - landscape_seed: 788493065
+    wind_speed: 12.43
+    wind_direction: 212.4
+    ignition: [43, 27]
+    head_start_min: 71.2
+  - landscape_seed: 388538713
+    wind_speed: 22.90
+    wind_direction: 319.2
+    ignition: [146, 94]
+    head_start_min: 84.7
+  - landscape_seed: 2017435679
+    wind_speed: 16.06
+    wind_direction: 123.2
+    ignition: [86, 155]
+    head_start_min: 96.7
+  - landscape_seed: 1112767409
+    wind_speed: 23.02
+    wind_direction: 150.2
+    ignition: [80, 134]
+    head_start_min: 104.2
+  - landscape_seed: 1705050963
+    wind_speed: 23.61
+    wind_direction: 358.7
+    ignition: [45, 24]
+    head_start_min: 20.3
+  - landscape_seed: 1517160953
+    wind_speed: 20.86
+    wind_direction: 44.1
+    ignition: [38, 15]
+    head_start_min: 112.9
+  - landscape_seed: 178930184
+    wind_speed: 12.23
+    wind_direction: 106.9
+    ignition: [107, 152]
+    head_start_min: 99.8
+  - landscape_seed: 668838837
+    wind_speed: 23.23
+    wind_direction: 154.2
+    ignition: [77, 140]
+    head_start_min: 88.3
+  - landscape_seed: 726815676
+    wind_speed: 21.32
+    wind_direction: 54.6
+    ignition: [122, 152]
+    head_start_min: 31.5
+  - landscape_seed: 380151980
+    wind_speed: 23.98
+    wind_direction: 324.8
+    ignition: [75, 50]
+    head_start_min: 22.8
+  - landscape_seed: 415398180
+    wind_speed: 21.06
+    wind_direction: 193.4
+    ignition: [93, 109]
+    head_start_min: 45.8
+  - landscape_seed: 571865962
+    wind_speed: 15.08
+    wind_direction: 178.8
+    ignition: [117, 141]
+    head_start_min: 44.3
+  - landscape_seed: 761242914
+    wind_speed: 21.91
+    wind_direction: 162.7
+    ignition: [58, 57]
+    head_start_min: 54.0
+  - landscape_seed: 7980210
+    wind_speed: 23.34
+    wind_direction: 173.3
+    ignition: [80, 66]
+    head_start_min: 57.1
+  - landscape_seed: 1579950559
+    wind_speed: 13.13
+    wind_direction: 137.5
+    ignition: [120, 17]
+    head_start_min: 92.7
+  - landscape_seed: 1943486030
+    wind_speed: 13.31
+    wind_direction: 320.4
+    ignition: [128, 122]
+    head_start_min: 19.7
+  - landscape_seed: 1771454747
+    wind_speed: 16.51
+    wind_direction: 212.9
+    ignition: [130, 90]
+    head_start_min: 31.4
+  - landscape_seed: 1316093640
+    wind_speed: 11.73
+    wind_direction: 283.6
+    ignition: [113, 49]
+    head_start_min: 115.1
+  - landscape_seed: 1623391607
+    wind_speed: 15.85
+    wind_direction: 85.4
+    ignition: [45, 112]
+    head_start_min: 109.2
+  - landscape_seed: 807640254
+    wind_speed: 23.76
+    wind_direction: 281.4
+    ignition: [128, 57]
+    head_start_min: 85.9
+  - landscape_seed: 549053018
+    wind_speed: 14.07
+    wind_direction: 72.5
+    ignition: [118, 155]
+    head_start_min: 55.2
+  - landscape_seed: 1412023478
+    wind_speed: 10.28
+    wind_direction: 288.6
+    ignition: [37, 72]
+    head_start_min: 105.3
+  - landscape_seed: 1661860243
+    wind_speed: 17.06
+    wind_direction: 292.3
+    ignition: [99, 12]
+    head_start_min: 95.3
+  - landscape_seed: 660792692
+    wind_speed: 18.45
+    wind_direction: 245.6
+    ignition: [35, 84]
+    head_start_min: 89.5
+  - landscape_seed: 1166384848
+    wind_speed: 20.63
+    wind_direction: 116.7
+    ignition: [80, 103]
+    head_start_min: 26.5
+  - landscape_seed: 774454388
+    wind_speed: 15.70
+    wind_direction: 94.8
+    ignition: [126, 7]
+    head_start_min: 69.1
+  - landscape_seed: 224455645
+    wind_speed: 16.75
+    wind_direction: 89.5
+    ignition: [145, 16]
+    head_start_min: 40.6
+  - landscape_seed: 1981067194
+    wind_speed: 13.95
+    wind_direction: 0.8
+    ignition: [21, 73]
+    head_start_min: 119.1
+  - landscape_seed: 2060854560
+    wind_speed: 20.52
+    wind_direction: 185.6
+    ignition: [50, 137]
+    head_start_min: 77.1
+  - landscape_seed: 1907985609
+    wind_speed: 21.72
+    wind_direction: 162.7
+    ignition: [60, 72]
+    head_start_min: 90.9
+  - landscape_seed: 1108482704
+    wind_speed: 14.17
+    wind_direction: 89.0
+    ignition: [28, 106]
+    head_start_min: 30.4
+  - landscape_seed: 2006546972
+    wind_speed: 19.28
+    wind_direction: 303.2
+    ignition: [29, 83]
+    head_start_min: 32.5
+  - landscape_seed: 1257052130
+    wind_speed: 15.32
+    wind_direction: 263.9
+    ignition: [18, 133]
+    head_start_min: 15.8
+  - landscape_seed: 1585864737
+    wind_speed: 13.75
+    wind_direction: 98.4
+    ignition: [66, 8]
+    head_start_min: 66.5
+  - landscape_seed: 870545626
+    wind_speed: 12.96
+    wind_direction: 43.1
+    ignition: [111, 56]
+    head_start_min: 113.6
+  - landscape_seed: 1597046364
+    wind_speed: 24.71
+    wind_direction: 33.3
+    ignition: [4, 75]
+    head_start_min: 105.7
+  - landscape_seed: 685417269
+    wind_speed: 19.52
+    wind_direction: 98.5
+    ignition: [14, 156]
+    head_start_min: 99.0
+  - landscape_seed: 1228035500
+    wind_speed: 16.33
+    wind_direction: 112.8
+    ignition: [126, 26]
+    head_start_min: 36.5
+  - landscape_seed: 919596331
+    wind_speed: 14.52
+    wind_direction: 249.0
+    ignition: [85, 101]
+    head_start_min: 17.2
+  - landscape_seed: 426031451
+    wind_speed: 10.93
+    wind_direction: 332.8
+    ignition: [132, 17]
+    head_start_min: 64.6
+  - landscape_seed: 666269920
+    wind_speed: 18.77
+    wind_direction: 175.2
+    ignition: [56, 39]
+    head_start_min: 28.8
+  - landscape_seed: 1530549014
+    wind_speed: 12.56
+    wind_direction: 276.0
+    ignition: [95, 140]
+    head_start_min: 61.6
+  - landscape_seed: 1216084200
+    wind_speed: 11.40
+    wind_direction: 45.1
+    ignition: [5, 42]
+    head_start_min: 67.5
+  - landscape_seed: 1889444508
+    wind_speed: 15.61
+    wind_direction: 267.1
+    ignition: [61, 120]
+    head_start_min: 119.7
+  - landscape_seed: 246670727
+    wind_speed: 11.86
+    wind_direction: 208.4
+    ignition: [51, 137]
+    head_start_min: 10.2
+  - landscape_seed: 1505635527
+    wind_speed: 21.47
+    wind_direction: 328.9
+    ignition: [14, 85]
+    head_start_min: 29.1
+  - landscape_seed: 461750975
+    wind_speed: 14.34
+    wind_direction: 223.2
+    ignition: [26, 32]
+    head_start_min: 27.5
+  - landscape_seed: 1805078945
+    wind_speed: 21.65
+    wind_direction: 37.6
+    ignition: [96, 42]
+    head_start_min: 68.1
+  - landscape_seed: 582945447
+    wind_speed: 19.25
+    wind_direction: 283.1
+    ignition: [29, 73]
+    head_start_min: 37.3
+  - landscape_seed: 206181069
+    wind_speed: 16.24
+    wind_direction: 210.7
+    ignition: [33, 21]
+    head_start_min: 21.2
+  - landscape_seed: 1689322136
+    wind_speed: 10.64
+    wind_direction: 323.7
+    ignition: [123, 57]
+    head_start_min: 51.4
+  - landscape_seed: 2075060262
+    wind_speed: 12.78
+    wind_direction: 244.5
+    ignition: [73, 39]
+    head_start_min: 106.3
+  - landscape_seed: 540770715
+    wind_speed: 24.78
+    wind_direction: 181.1
+    ignition: [119, 127]
+    head_start_min: 75.6
+  - landscape_seed: 1006856492
+    wind_speed: 13.51
+    wind_direction: 344.5
+    ignition: [41, 31]
+    head_start_min: 15.1
+  - landscape_seed: 1351458283
+    wind_speed: 18.99
+    wind_direction: 165.3
+    ignition: [137, 53]
+    head_start_min: 41.5
+  - landscape_seed: 1424565172
+    wind_speed: 19.14
+    wind_direction: 153.0
+    ignition: [108, 145]
+    head_start_min: 97.9
+  - landscape_seed: 137749153
+    wind_speed: 17.40
+    wind_direction: 201.4
+    ignition: [66, 51]
+    head_start_min: 55.7
+  - landscape_seed: 1244381212
+    wind_speed: 11.09
+    wind_direction: 248.6
+    ignition: [89, 22]
+    head_start_min: 65.5
